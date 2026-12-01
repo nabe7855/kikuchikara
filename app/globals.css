@@ -14,7 +14,7 @@
   --good-soft: #dcf3e8;
   --bad: #c93652;
   --bad-soft: #fde3e8;
-  --display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --display: var(--font-display, "Zen Maru Gothic"), "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   --body: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
   --radius: 16px;
   --nav-h: 64px;
@@ -48,8 +48,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 main { max-width: 620px; margin: 0 auto; padding-block: calc(20px + env(safe-area-inset-top, 0px)) calc(var(--nav-h) + 32px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 24px; outline: none; }
 .nav { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; display: flex; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
 .nav .brand { display: none; }
+.nav a[data-tab] svg, .nav .brand .mimi { flex: none; }
 .nav a[data-tab] { flex: 1; min-height: var(--nav-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
-.nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav a[data-tab] svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nav a[aria-current="page"] { color: var(--primary); }
 body.focus .nav { display: none; }
 body.focus main { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
@@ -282,3 +283,6 @@ select { font: inherit; color: inherit; background: var(--surface); border: 1px 
   .mimi *, .mimi { animation: none !important; transition: none !important; }
   .bubble .line.run { animation-duration: 1ms !important; }
 }
+
+/* 保存内容を読み込むまでの空白 */
+.loading { min-height: 60vh; }

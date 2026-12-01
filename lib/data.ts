@@ -1,14 +1,33 @@
 // 傾聴の6つの技術と、練習用の台本。
-// beat.after: 'nod' = 話し終わりに相槌 / 'wait' = 相手が考えている間は待つ / 'respond' = 返すことばを選ぶ
+// Beat.after: 'nod' = 話し終わりに相槌 / 'wait' = 相手が考えている間は待つ / 'respond' = 返すことばを選ぶ
+
+export type SkillId = 'aizuchi' | 'silence' | 'repeat' | 'feeling' | 'summary' | 'question';
+export type Scene = '職場' | '1on1' | '家庭' | '友人' | '営業';
+export type PurposeId = 'work' | 'home' | 'sales' | 'exam' | 'other';
+
+export type Skill = {
+  id: SkillId; no: number; name: string; tagline: string;
+  body: string; phrases: string[]; pitfall: string;
+};
+export type Option = { t: string; ok: boolean; why: string };
+export type Beat =
+  | { text: string; after: 'nod' }
+  | { text: string; after: 'wait' }
+  | { text: string; after: 'respond'; prompt: string; options: Option[] };
+export type Scenario = {
+  id: string; skill: SkillId; title: string; scene: Scene; speaker: string; role: string;
+  lead: string; beats: Beat[];
+};
+export type Purpose = { id: PurposeId; label: string; scenes: Scene[]; focus: SkillId | null; msg: string };
 
 // この点数以上で、その台本をクリア。技術ごとの台本をすべてクリアすると、その技術をクリア。
 export const PASS = 60;
 
 // 技術を何個クリアしたかで変わる称号。6つそろうとゴール。
-export const TITLES = ['聴き手の見習い', 'うなずき上手', '待てる聴き手', 'ことばを返せる聴き手', '寄りそう聴き手', '整理できる聴き手', '聴き上手'];
+export const TITLES: readonly string[] = ['聴き手の見習い', 'うなずき上手', '待てる聴き手', 'ことばを返せる聴き手', '寄りそう聴き手', '整理できる聴き手', '聴き上手'];
 
 // 最初に聞く「どこで役立てたいか」。scenes の場面を先にすすめ、focus の技術に「おすすめ」を付ける。
-export const PURPOSES = [
+export const PURPOSES: Purpose[] = [
   { id: 'work', label: '職場の部下・後輩', scenes: ['職場', '1on1'], focus: 'silence', msg: '部下や後輩との面談では、2番目の「待つ」がいちばん効きます。まずは1番から、順に進みましょう。' },
   { id: 'home', label: '家族・友人', scenes: ['家庭', '友人'], focus: 'feeling', msg: '身近な人ほど、つい助言したくなります。4番目の「気持ちを受けとめる」が鍵です。まずは1番から。' },
   { id: 'sales', label: '営業・接客', scenes: ['営業', '職場'], focus: 'summary', msg: 'お客さまの話では、5番目の「要約」が信頼につながります。まずは1番から、順に進みましょう。' },
@@ -16,7 +35,7 @@ export const PURPOSES = [
   { id: 'other', label: 'まだ決めていない', scenes: [], focus: null, msg: 'まずは1番の「あいづち」から。1回1分です。' }
 ];
 
-export const SKILLS = [
+export const SKILLS: Skill[] = [
   {
     id: 'aizuchi', no: 1, name: 'あいづち', tagline: '「聞いているよ」を伝える',
     body: '話の区切りで短く返すだけで、相手は安心して続きを話せます。大事なのはことばより間合いです。文が終わって、ひと呼吸おいたところで返します。',
@@ -55,7 +74,7 @@ export const SKILLS = [
   }
 ];
 
-export const SCENARIOS = [
+export const SCENARIOS: Scenario[] = [
   {
     id: 'intro', skill: 'aizuchi', title: '後輩の仕事相談', scene: '職場', speaker: 'みお', role: '後輩',
     lead: '新しい仕事を任された後輩が、少し不安そうに話しかけてきました。文の終わりで、ひと呼吸おいて相槌を打ってみましょう。',
