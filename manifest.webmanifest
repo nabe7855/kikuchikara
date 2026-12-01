@@ -1,11 +1,18 @@
 {
+  "id": "./",
   "name": "きくちから｜傾聴トレーニング",
   "short_name": "きくちから",
   "description": "傾聴の6つの技術を、1回1分から練習できるトレーニング",
   "lang": "ja",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f4f5fb",
   "theme_color": "#3a45c9",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
